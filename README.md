@@ -22,10 +22,9 @@ medicines. It is not medical advice.
 
 ## Setup
 
-You need [uv](https://docs.astral.sh/uv/) and Python 3.10 or newer.
+You need [uv](https://docs.astral.sh/uv/) and Python 3.10 or newer. `uv run` installs the pinned packages the first time.
 
 ```sh
-uv sync
 export OUSHODH_API_KEY=oush_...    # a test key from https://app.oushodh.dev
 # optional: export OUSHODH_BASE_URL=http://localhost:8789
 ```
