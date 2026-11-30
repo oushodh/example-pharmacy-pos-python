@@ -25,7 +25,7 @@ medicines. It is not medical advice.
 You need [uv](https://docs.astral.sh/uv/) and Python 3.10 or newer. `uv run` installs the pinned packages the first time.
 
 ```sh
-export OUSHODH_API_KEY=oush_...    # a test key from https://app.oushodh.dev
+export OUSHODH_API_KEY=oush_...    # a free test key from https://app.oushodh.dev/sign-up
 # optional: export OUSHODH_BASE_URL=http://localhost:8789
 ```
 
