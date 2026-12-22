@@ -5,7 +5,7 @@ description = "Example: a pharmacy POS backend that joins its own stock to Ousho
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"
-dependencies = ["oushodh==0.2.0"]
+dependencies = ["oushodh==0.5.0"]
 
 [project.scripts]
 pos = "oushodh_pos.cli:main"

@@ -14,6 +14,10 @@ def item_row(row):
     return {k: row[k] for k in ("sku", "name", "price", "stock", "oushodh_uuid")}
 
 
+def maker(medicine):
+    return (medicine.get("manufacturer") or {}).get("name")
+
+
 def search(db, client, q):
     if len(q.strip()) < 2:
         return 400, {"error": "q needs at least 2 characters"}
@@ -31,7 +35,7 @@ def search(db, client, q):
             "uuid": m["uuid"],
             "id": m["id"],
             "product_name": m["product_name"],
-            "manufacturer": m["manufacturer"],
+            "manufacturer": maker(m),
             "stocked": m["uuid"] in stocked,
             "sku": stocked.get(m["uuid"]),
         }
@@ -48,7 +52,7 @@ def get_item(db, client, sku):
     if row["oushodh_uuid"]:
         try:
             medicine = client.get_medicine(row["oushodh_uuid"])
-            body["medicine"] = {k: medicine.get(k) for k in LIVE_FIELDS}
+            body["medicine"] = {**{k: medicine.get(k) for k in LIVE_FIELDS}, "manufacturer": maker(medicine)}
             body["live"] = True
         except OushodhError as error:
             log.warning("get_medicine failed for %s (status %s, code %s): own record only", sku, error.status, error.code)
