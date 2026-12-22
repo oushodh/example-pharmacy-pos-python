@@ -18,7 +18,7 @@ def check_changes(db, client, since=None, now=None):
 
     if since is not None:
         mine = {r["oushodh_uuid"]: r["sku"] for r in db.execute("SELECT sku, oushodh_uuid FROM items WHERE oushodh_uuid IS NOT NULL")}
-        for medicine in client.medicines(limit=500, updated_since=since):
+        for medicine in client.medicines(limit=10, updated_since=since):
             if medicine["uuid"] in mine and mine[medicine["uuid"]] not in flagged:
                 flagged.append(mine[medicine["uuid"]])
 

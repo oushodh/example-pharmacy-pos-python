@@ -20,20 +20,21 @@ class FakeClient:
         self._maybe_fail()
         assert limit == 10
         return {"items": [
-            {"uuid": NAPA, "id": "MED-1", "product_name": "Napa 500 mg Tablet", "manufacturer": "Beximco"},
-            {"uuid": "other", "id": "MED-2", "product_name": "Napa Extra", "manufacturer": "Beximco"},
+            {"uuid": NAPA, "id": "MED-1", "product_name": "Napa 500 mg Tablet", "manufacturer": {"id": 1, "name": "Beximco"}},
+            {"uuid": "other", "id": "MED-2", "product_name": "Napa Extra", "manufacturer": {"id": 1, "name": "Beximco"}},
         ], "total": 2}
 
     def get_medicine(self, ref):
         self._maybe_fail()
         return {"id": "MED-1", "uuid": ref, "product_name": "Napa 500 mg Tablet", "generic_name": "Paracetamol",
-                "strength": "500 mg", "dosage_form": "Tablet", "manufacturer": "Beximco", "prices": {}, "last_updated": "x"}
+                "strength": "500 mg", "dosage_form": "Tablet", "manufacturer": {"id": 1, "name": "Beximco"}, "prices": {}, "last_updated": "x"}
 
     def meta(self):
         self._maybe_fail()
         return {"client": "t"}
 
     def medicines(self, *, limit=None, updated_since=None, q=None):
+        assert limit == 10
         self.since = updated_since
         return iter([{"uuid": u} for u in self.changed])
 
@@ -48,6 +49,7 @@ def test_search_marks_stocked_items(db):
     assert status == 200 and body["live"]
     assert body["results"][0]["stocked"] and body["results"][0]["sku"] == "1001"
     assert not body["results"][1]["stocked"]
+    assert body["results"][0]["manufacturer"] == "Beximco"
 
 
 def test_search_needs_two_characters(db):
@@ -56,7 +58,7 @@ def test_search_needs_two_characters(db):
 
 def test_item_live_and_fallback(db):
     status, body = dispatch(db, FakeClient(), "GET", "/items/1001")
-    assert body["live"] and body["medicine"]["generic_name"] == "Paracetamol"
+    assert body["live"] and body["medicine"]["generic_name"] == "Paracetamol" and body["medicine"]["manufacturer"] == "Beximco"
     status, body = dispatch(db, FakeClient(fail=True), "GET", "/items/1001")
     assert status == 200 and body["live"] is False and "medicine" not in body and body["item"]["name"] == "Napa 500 mg tablet"
 

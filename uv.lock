@@ -48,7 +48,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "oushodh", specifier = "==0.2.0" }]
+requires-dist = [{ name = "oushodh", specifier = "==0.5.0" }]
 
 [package.metadata.requires-dev]
 dev = [{ name = "pytest", specifier = "==8.3.4" }]
@@ -122,14 +122,14 @@ wheels = [
 
 [[package]]
 name = "oushodh"
-version = "0.2.0"
+version = "0.5.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "httpx" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/4f/9a/b9d8378c45522feb91239b4b68788a076ab3da3776eeb4d04ba942c8548c/oushodh-0.2.0.tar.gz", hash = "sha256:3057530feca6fee87e2207dc2c8f2ba4d074d430e4edba04d1e2439155afbab3", size = 51517, upload-time = "2026-11-29T17:40:15.508Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/6f/48/2c43c593d91eba70ab4bddbd15ede027c9d1d956e627ddcebb06ac7f6db0/oushodh-0.5.0.tar.gz", hash = "sha256:b47b1149e45de9c04f4d43d508e64244133486d35ca1a6278c59e582a796ea18", size = 56830, upload-time = "2026-12-21T18:02:37.32Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/77/9a/972e4f94024e93f833fcde6b9f8a5c929ccef3cd35b0bb00123b256a5d64/oushodh-0.2.0-py3-none-any.whl", hash = "sha256:5b472a9bb800fdbe161e3f4efe12450991d85af6d9b7e1fcb0c058e54ef1a7d2", size = 14424, upload-time = "2026-11-29T17:40:14.489Z" },
+    { url = "https://files.pythonhosted.org/packages/19/1d/4b133df832b397ee4032ab52a73049e2f75d6a0de1527b1b3f6ca0cdc8f2/oushodh-0.5.0-py3-none-any.whl", hash = "sha256:228500faf397d8d2d37396619e5b7025f4d03155cd6c918c1dfb19cb9c2f0b3c", size = 18238, upload-time = "2026-12-21T18:02:36.294Z" },
 ]
 
 [[package]]

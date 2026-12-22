@@ -18,7 +18,7 @@ medicines. It is not medical advice.
   keeps only the uuids that are in `items`.
 - Errors. If the API fails or times out, `GET /items/:sku` and `GET /search` fall back to the shop's own records
   and log the error. `POST /sales` never calls the API, so a sale is never stopped. The SDK waits and retries
-  on `429` by itself (`max_retries`, default 2).
+  on `429 rate_limited` by itself (`max_retries`, default 2). A used-up daily or monthly limit is not retried.
 
 ## Setup
 
@@ -67,6 +67,9 @@ It calls `meta()` to test the key, then asks for medicines changed since the las
 keeps only the uuids in `items` and prints the SKUs for a person to review. It then saves the check time. The
 first run has no earlier time: it only saves one. Pass `--since 2026-11-01T00:00:00Z` to choose a start.
 Run it from a daily job.
+
+The API gives 10 medicines a page, and each page is one request. A free or test key can read 20 such pages a day after
+the first. If more changed, the check stops with an error and does not save the time.
 
 ## Tests
 
