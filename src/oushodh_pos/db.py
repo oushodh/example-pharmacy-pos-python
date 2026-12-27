@@ -28,7 +28,7 @@ CREATE TABLE IF NOT EXISTS checks (
 );
 """
 
-# Own names and prices. The uuids are the matched rows of the migration example's result.
+# Own names and prices. The shop bag is not a medicine, so it has no uuid.
 SEED = [
     ("1001", "Napa 500 mg tablet", 1.50, 200, "01a1ba6f-f4d6-7143-ac84-9376f520eef8"),
     ("1007", "Seclo 20 mg capsule", 7.00, 60, "01a1ba6f-f71d-74e9-9b5d-7078fe508a55"),
@@ -41,8 +41,30 @@ SEED = [
 def connect(path):
     db = sqlite3.connect(path)
     db.row_factory = sqlite3.Row
+    return db
+
+
+def create(path):
+    """Makes the tables and the first items. Safe to run at every start."""
+    db = connect(path)
     db.executescript(SCHEMA)
     if db.execute("SELECT COUNT(*) FROM items").fetchone()[0] == 0:
-        db.executemany("INSERT INTO items VALUES (?, ?, ?, ?, ?)", SEED)
-        db.commit()
+        with db:
+            db.executemany("INSERT INTO items VALUES (?, ?, ?, ?, ?)", SEED)
     return db
+
+
+def find_item(db, sku):
+    return db.execute("SELECT * FROM items WHERE sku = ?", (sku,)).fetchone()
+
+
+def add_item(db, *item):
+    """False when the SKU is taken."""
+    with db:
+        added = db.execute("INSERT INTO items VALUES (?, ?, ?, ?, ?) ON CONFLICT (sku) DO NOTHING", item)
+    return added.rowcount == 1
+
+
+def save_uuid(db, sku, uuid):
+    with db:
+        db.execute("UPDATE items SET oushodh_uuid = ? WHERE sku = ?", (uuid, sku))
