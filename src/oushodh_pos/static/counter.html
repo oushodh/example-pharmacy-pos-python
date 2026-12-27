@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Counter</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/medicine-search.js"></script>
+<script type="module" src="/counter.js"></script>
+</head>
+<body>
+<main>
+<h1>Counter</h1>
+<p class="notice" id="no-key" hidden>Set <code>OUSHODH_API_KEY</code> in <code>.env</code>, then start again. Get a free key: <a href="https://app.oushodh.dev/keys">https://app.oushodh.dev/keys</a></p>
+
+<div class="field" id="search" data-medicine-search>
+<label for="medicine">Find a medicine</label>
+<input id="medicine" role="combobox" aria-expanded="false" aria-controls="medicine-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" maxlength="100">
+<input type="hidden">
+<ul class="options" id="medicine-list" role="listbox" aria-label="Medicines" hidden></ul>
+<p class="quiet" role="status"></p>
+</div>
+
+<section id="details" hidden></section>
+
+<form id="add" novalidate hidden>
+<h2 id="add-title" tabindex="-1"></h2>
+<div class="field"><label for="name">Your name for the item</label><input id="name" maxlength="120" autocomplete="off"></div>
+<div class="field"><label for="sku">SKU</label><input id="sku" maxlength="40" autocomplete="off"></div>
+<div class="field"><label for="price">Your price in BDT</label><input id="price" inputmode="decimal" autocomplete="off"></div>
+<div class="field"><label for="stock">Stock</label><input id="stock" inputmode="numeric" autocomplete="off"></div>
+<button type="submit">Add to stock</button>
+<p class="error" id="add-error" role="alert"></p>
+</form>
+
+<h2>This sale</h2>
+<ul class="rows" id="sale" hidden></ul>
+<p id="total" class="total" aria-live="polite">Nothing is added yet.</p>
+<button type="button" id="finish" hidden>Finish the sale</button>
+<p id="message" role="status"></p>
+
+<h2>Your stock</h2>
+<ul class="rows" id="stock-list"></ul>
+</main>
+<footer>Not medical advice: the data describes medicines.</footer>
+</body>
+</html>
